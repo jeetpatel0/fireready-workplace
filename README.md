@@ -1,38 +1,25 @@
-# Wildfire Safety & Prevention Canada
-A responsive, accessible React + TypeScript training experience for wildfire preparedness.
+# FireReady Workplace
 
-## Setup
+FireReady is a responsive React, TypeScript and Vite website for workplace fire-safety awareness in Canadian construction, mining, forestry and utility settings. It is an educational resource, not a substitute for employer-specific instruction, qualified practice or legal advice.
+
+## Run locally
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Build for production with `npm run build` and preview it with `npm run preview`.
+Build with `npm run build` and inspect the production output with `npm run preview`.
 
-## Editing content
+## Content and routes
 
-Centralized course, lesson, quiz, resource, audience, training-method, evaluation,
-challenge, and legal placeholder content lives in `src/data/content.ts`. Components
-are intentionally presentational and can be extended without changing the content
-model. The Admin page includes local-only prototype sections for courses, lessons,
-resources, theme tokens, legal copy, and review data; it is not a production CMS.
+- `src/data/content.ts` holds shared program-introduction, learning-cycle, design-principle and evaluation labels.
+- `src/pages/AssignmentPages.tsx` renders the consolidated assignment sections and keeps missing source information identified rather than filling gaps.
+- `src/main.tsx` contains the existing content for all five sectors, their training modules and quizzes, local progress, evaluation interaction, resources and About page.
+- `public/` contains the supplied project references, mining video and image assets; image attributions are listed in `public/images/SOURCES.md`.
 
-The main information architecture is available at `/introduction`, `/learn`,
-`/needs-analysis`, `/audiences`, `/methods`, `/learning-design`, `/evaluation`,
-`/challenges`, `/resources`, `/contact`, and `/privacy`. Course detail, lesson,
-certificate, VR/360, and `/admin` prototypes are also included.
+The nine assignment sections are available at `/`, `/introduction`, `/needs-analysis`, `/audiences`, `/methods`, `/learning-design`, `/learn`, `/evaluation` and `/challenges`. `Resources` and `About Us` are supplementary pages. The Training Module hub links to the existing five industry courses; legacy industry routes remain available.
 
 ## Deployment
 
-The Vite output in `dist/` is static. Deploy it to GitHub Pages, Netlify, Vercel, or
-any static host. Configure SPA fallback to `index.html` for client-side routes.
-
-## Notes
-
-Media blocks use clearly labelled, original CSS placeholders rather than copyrighted
-photography. Replace them with owned/licensed assets by updating the `Media` component
-and content module. The contact form, questionnaire results, admin edits, certificate,
-and evaluation figures are prototypes/local-only. The privacy page contains required
-privacy, cookie, and data-retention placeholders that must be replaced with approved
-legal text before launch. No external runtime services are required.
+The site builds to `dist/`. The GitHub Pages workflow prepares direct entry points for client-side routes and deploys on a push to the configured branch or a manual workflow run. Build and preview locally before publishing.

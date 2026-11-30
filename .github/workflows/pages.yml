@@ -32,7 +32,9 @@ jobs:
         run: npm run build
       - name: Prepare direct route entry points
         run: |
-          for route in program training evaluation resources about new-build high-rise forestry mining rural-utilities \
+          for route in program introduction needs-analysis audiences methods learning-design challenges learn \
+            learn/hazards learn/high-rise learn/new-build learn/forestry learn/mining learn/utilities \
+            training evaluation resources about new-build high-rise forestry mining rural-utilities \
             training/new-build training/high-rise training/forestry training/mining training/utilities; do
             mkdir -p "dist/$route"
             cp dist/index.html "dist/$route/index.html"
