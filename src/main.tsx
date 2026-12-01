@@ -157,72 +157,60 @@ const pathwayModules: Record<string, { title: string; intro?: string; points: st
   ]
 }
 
-type NeedsDetail = { title: string; text: string }
-type NeedsSection = { title: string; text?: string; details?: NeedsDetail[] }
+type NeedsSection = {
+  title: string
+  hazard: string
+  exposure: string
+  risk: string
+  knowledge: string
+  training: string
+  evaluation: string
+}
 
 const sourceDetails: Record<string, { eyebrow: string; title: string; sections: NeedsSection[] }> = {
   'high-rise': {
     eyebrow: 'High-Rise Construction · Needs analysis',
     title: 'Why fire safety matters on a changing site',
     sections: [
-      { title: 'Electrical hazards', text: 'Temporary power, tools and extension cords can become unsafe when damaged, overloaded or used incorrectly. Keep clear of unsafe equipment, remove it from use only as authorized, and report it through site procedures.' },
-      { title: 'Hot work', text: 'Welding, cutting and other spark- or heat-producing tasks can ignite nearby combustibles or hidden materials. Follow site authorization, required area controls, fire-watch and post-work monitoring arrangements.' },
-      { title: 'Flammable and combustible materials', text: 'Fuel, solvents, adhesives, packaging, wood and waste can add fuel to a fire. Use designated storage, follow product labels and safety data sheets, and keep materials away from ignition sources.' },
-      { title: 'Temporary heating', text: 'Temporary heaters can create ignition hazards when damaged, unsuitable, poorly placed or operated contrary to instructions. Follow manufacturer guidance and site requirements and report concerns.' },
-      { title: 'Housekeeping and changing protection', text: 'Construction stages change materials, access routes, temporary services and fire protection. Remove waste through approved arrangements and keep stairs, exits, equipment and emergency access clear.' }
+      { title: 'Electrical and hot-work ignition', hazard: 'Temporary electrical equipment and spark- or heat-producing work.', exposure: 'Trades using temporary power or welding and cutting near other work.', risk: 'Fire can cause serious burns, smoke-related illness or death.', knowledge: 'Recognize damaged equipment; follow authorization, fire-watch and reporting procedures.', training: 'Four lessons, lesson checks and site-based toolbox discussion.', evaluation: 'Final knowledge check and workplace observation; missed controls can leave ignition hazards unaddressed.' },
+      { title: 'Combustibles and temporary heating', hazard: 'Fuel, solvents, adhesives, packaging, wood, waste and temporary heaters.', exposure: 'Workers in storage, finishing and heated work areas.', risk: 'Ignition and added fire load can lead to severe harm and obstruct evacuation.', knowledge: 'Use designated storage, follow product labels and keep heaters within site requirements.', training: 'Hazard and prevention lessons using existing site examples.', evaluation: 'Quiz and follow-up observation; missed controls can leave fire hazards in place.' },
+      { title: 'Housekeeping and changing protection', hazard: 'Accumulated waste, blocked routes and changing fire protection.', exposure: 'Crews moving between floors and active work areas.', risk: 'Blocked exits can delay evacuation and increase risk of serious injury.', knowledge: 'Keep routes clear and confirm current exits, alarms and assembly arrangements.', training: 'Route identification and supervised, site-approved practice.', evaluation: 'Observe housekeeping and route response; missed steps can delay escape.' }
     ]
   },
   'new-build': {
     eyebrow: 'New-Build Construction · 120-minute program',
-    title: 'Changing work stages create changing fire risks',
+    title: 'Multi-storey residential work changes fire risks at each stage',
     sections: [
-      { title: 'Framing, materials and waste', text: 'Timber framing, packaging and construction waste add fuel. Use approved storage and collection arrangements and keep materials away from ignition sources and egress routes.' },
-      { title: 'Temporary services and heating', text: 'Temporary electrical equipment and heaters change as the project advances. Follow inspection, manufacturer and site requirements; report damaged or unsafe equipment.' },
-      { title: 'Hot work and finishing products', text: 'Welding, cutting, adhesives, paints and solvents require task-specific controls. Follow authorization, labels and safety data sheets, and review adjacent trades before work begins.' },
-      { title: 'Changing access and fire protection', text: 'Open framing, enclosure and finishing stages affect routes, emergency access and protection arrangements. Recheck the project plan after deliveries, trade changes or other site changes.' },
-      { title: 'Emergency readiness', text: 'Workers need to know how to raise an alarm, contact emergency services, use designated routes, assemble and report status. Confirm newly installed protection through site arrangements.' }
+      { title: 'Framing, products and combustible waste', hazard: 'Timber framing, packaging, waste, paints, adhesives and solvents.', exposure: 'Workers across framing, delivery and finishing tasks.', risk: 'Fire can spread, create smoke and obstruct escape, causing serious harm.', knowledge: 'Identify fuel, follow labels and storage rules, and keep egress clear.', training: 'Construction-scene hazard recognition, short lessons and toolbox discussion.', evaluation: 'Learners match hazards to prevention actions; missed controls can leave fuel or routes unmanaged.' },
+      { title: 'Temporary systems and hot work', hazard: 'Temporary power and heating, welding, cutting and grinding.', exposure: 'Trades working near temporary services and adjacent activities.', risk: 'Equipment faults or sparks can ignite framing and finishing materials.', knowledge: 'Follow inspections and authorization; stop and review when conditions change.', training: 'Hot-work scenarios and supervised demonstrations tied to the project plan.', evaluation: 'Check decisions in changing-work scenarios; missed steps can permit an ignition.' },
+      { title: 'Changing access and emergency readiness', hazard: 'Work stages can change access, routes and fire protection.', exposure: 'Crews moving through unfinished floors and shared work areas.', risk: 'Workers may lose time locating exits or communicating, increasing injury risk.', knowledge: 'Know how to raise an alarm, choose designated routes, assemble and report status.', training: 'Scenario practice and the existing capstone assessment.', evaluation: 'Capstone checks location, access, conditions and accountability; missed actions can delay evacuation.' }
     ]
   },
   'mining': {
     eyebrow: 'Mining · Needs analysis',
     title: 'Surface and underground risks need different decisions',
     sections: [
-      { title: 'Underground and surface conditions', text: 'Underground work can involve restricted access, smoke movement, limited escape routes and mine-specific refuge arrangements. Surface work may involve mobile equipment, fuel storage, electrical systems and processing plants; follow the mine plan for each location.' },
-      { title: 'Mobile equipment and overheating', text: 'Haul trucks, loaders, conveyors, compressors and drills can develop friction, hot bearings or other failures. Unusual heat, smoke, burning smells, abnormal noise or fluid leaks are warning signs to report; do not investigate or repair unless authorized.' },
-      { title: 'Electrical, hot-work and fuel hazards', text: 'Damaged cables, arcing, welding, cutting, diesel, oils and hydraulic fluids can contribute to ignition risk. Use mine authorization and controls, keep clear of damaged equipment and report leaks through site procedures.' },
-      { title: 'Dust and conveyor systems', text: 'Dust around crushing, processing and conveying equipment may be combustible under suitable conditions. Belt friction, misalignment, hot bearings and poor housekeeping can contribute to hazards. Do not assume all mine dust is combustible; follow approved controls.' },
-      { title: 'Smoke, wildfire and warning signs', text: 'Surface operations can be exposed to nearby wildfire and smoke; underground smoke can rapidly affect visibility and escape. PM2.5 and noxious gases are exposure concerns. AQHI is planning information, not an occupational exposure limit; particulate respirators do not protect against every gas or pollutant.' },
-      { title: 'Remote readiness and equipment awareness', text: 'Maintain mine-specific communications, route and accountability plans. Rural field drills may cover inspection of Wajax pumps, intake hoses, backpack tanks, shovels, fire blankets and portable equipment; hands-on use requires qualified instruction and does not authorize specialist suppression.' }
+      { title: 'Mobile equipment and overheating', hazard: 'Haul trucks, loaders, conveyors, compressors and drills can overheat or fail.', exposure: 'Workers operating, inspecting or working near mobile equipment.', risk: 'Unnoticed heat, smoke or leaks can lead to fire, smoke exposure and serious harm.', knowledge: 'Recognize unusual heat, odours, noise, smoke or leaks; follow reporting and shutdown procedures.', training: 'Mining hazard-recognition lesson, video and visual activity.', evaluation: 'Scenario check for warning signs and reporting; missed signs can leave a developing hazard unchecked.' },
+      { title: 'Electrical, hot-work, fuel and dust hazards', hazard: 'Damaged cables, arcing, hot work, fuel leaks, conveyor friction and some dusts.', exposure: 'Workers in maintenance, processing, conveying and fuel-handling areas.', risk: 'Ignition or a dust event can cause burns, smoke exposure or severe injury.', knowledge: 'Recognize faults and leaks, use authorized controls and follow dust and housekeeping procedures.', training: 'Existing mining lesson, visual hazard activity and scenario practice.', evaluation: 'Learners identify hazards and select site actions; missed controls can allow fire conditions to persist.' },
+      { title: 'Smoke, wildfire and underground escape', hazard: 'Wildfire smoke, changing surface conditions and restricted underground routes.', exposure: 'Surface crews near wildfire and underground workers in smoke-affected areas.', risk: 'Smoke, reduced visibility or blocked routes can lead to illness, entrapment or death.', knowledge: 'Use mine communications, evacuation and refuge arrangements; never attempt unauthorized rescue.', training: 'Video, mine-plan tabletop scenarios and separately qualified practical drills.', evaluation: 'Check reporting and mine-plan decisions; missed actions can delay accountability or escape.' }
     ]
   },
   'forestry': {
     eyebrow: 'Forestry · Rural wildfire safety context',
     title: 'Identifying hazards, risks, and training gaps',
     sections: [
-      {
-        title: 'Smoke Inhalation / Exposure',
-        text: 'Wildfire smoke contains gases and particles, including PM2.5, and can irritate lungs, worsen asthma, affect cardiovascular health and be potentially fatal. Workers need to recognize changing exposure, interpret the AQHI, and limit or reschedule outdoor work when conditions require. A properly fitted N95 can reduce fine-particle exposure but does not protect against smoke gases; maintain ventilation and use appropriately filtered air cleaners.'
-      },
-      {
-        title: 'Escape Routes and Entrapment',
-        text: 'In remote forests, rugged terrain and limited access roads can leave workers trapped if wildfire blocks escape routes, increasing the risk of burns, smoke inhalation, serious illness or death. Workers need to recognize alarms, radio, text and verbal alerts; know designated routes and safety zones; communicate hazards; evacuate early; and follow supervisor or emergency-personnel directions.'
-      },
-      {
-        title: 'Fire Behavior and Changing Wildfire Conditions',
-        text: 'Wind, uphill spread, crown fires and available fuels can quickly increase a wildfire’s speed and intensity. Workers near advancing fire—especially in windy or mountainous terrain—risk entrapment, burns, heat illness and dehydration. Training should cover warning signs such as weather shifts, longer flames, fire approaching steep slopes or narrow valleys, ember spotting and unusual roaring or rushing, as well as how vegetation fuels fire spread.'
-      }
+      { title: 'Smoke inhalation and exposure', hazard: 'Wildfire smoke contains changing mixtures of gases and particles, including PM2.5.', exposure: 'Outdoor workers near or within smoke-affected areas.', risk: 'Exposure can irritate lungs, worsen asthma, affect cardiovascular health or be fatal.', knowledge: 'Interpret AQHI; limit or reschedule outdoor work; know N95 limits and ventilation controls.', training: 'Rural briefing, mobile lessons and smoke scenarios.', evaluation: 'Check AQHI decisions and respirator knowledge; missed controls can leave harmful exposure unmanaged.' },
+      { title: 'Escape routes and entrapment', hazard: 'Wildfire can block roads, paths and bridges used to evacuate.', exposure: 'Crews in remote forests, rugged terrain and limited-access areas.', risk: 'Entrapment increases risk of burns, smoke inhalation, serious illness or death.', knowledge: 'Recognize alerts, know routes and safety zones, communicate hazards and follow directions.', training: 'Evacuation scenarios and qualified field drills.', evaluation: 'Observe route and communication decisions; missed actions can delay escape.' },
+      { title: 'Changing wildfire behaviour', hazard: 'Wind, slope, crown fires and available fuels can accelerate fire spread.', exposure: 'Workers near advancing fire, especially in windy or mountainous terrain.', risk: 'Rapid change can cause entrapment, burns, heat illness and dehydration.', knowledge: 'Recognize weather shifts, longer flames, spotting, steep-slope spread and unusual fire sounds.', training: 'Fire-behaviour scenarios and supervised route practice.', evaluation: 'Check recognition of warning signs; missed cues can delay protective action.' }
     ]
   },
   'utilities': {
     eyebrow: 'Utilities · Rural wildfire operations context',
     title: 'Utility corridor hazard and response focus',
     sections: [
-      { title: 'Power and pipeline corridors', text: 'Utility teams may encounter transformers, substations, power lines, pipeline infrastructure, vegetation and remote access roads. Work modifications must consider fire weather, equipment ignition and smoke conditions.' },
-      { title: 'Ignition sources and work changes', text: 'Vehicles, machinery, hot work and vegetation near infrastructure can contribute to ignition risk. Monitor fire-weather information, follow applicable restrictions and use only qualified electrical and vegetation-management procedures.' },
-      { title: 'Smoke and changing conditions', text: 'Locate official wildfire and air-quality updates promptly, use AQHI for planning guidance, monitor smoke and heat stress, and modify outdoor work under the employer’s approved procedures.' },
-      { title: 'Communication and evacuation', text: 'Confirm the primary and alternate route, dispatch or supervisor communication method and staging location before conditions deteriorate. Follow coordinated evacuation and infrastructure notification processes.' },
-      { title: 'Respiratory limits and field practice', text: 'A particulate respirator can reduce some particle exposure when properly selected, fit-tested and used, but it does not protect against every smoke gas. Rural drills may include portable cache checks and route practice under qualified instruction; they do not train unqualified workers to suppress fires.' },
-      { title: 'Duties and response scope', text: 'Follow applicable workplace and forest-fire requirements, employer procedures and dispatch or incident directions. This awareness material does not replace site-specific orientation or qualified practical training.' }
+      { title: 'Infrastructure and ignition sources', hazard: 'Electrical equipment, vehicles, machinery, hot work and nearby vegetation.', exposure: 'Utility crews working around power, pipeline and remote infrastructure corridors.', risk: 'An ignition can threaten workers, equipment and access to the work area.', knowledge: 'Follow qualified work procedures, restrictions and employer controls.', training: 'Rural-program corridor scenarios and qualified demonstrations.', evaluation: 'Scenario check for safe work decisions; missed controls can leave ignition risks unmanaged.' },
+      { title: 'Wildfire, smoke and changing conditions', hazard: 'Advancing wildfire, smoke, heat and changing access conditions.', exposure: 'Outdoor crews working near smoke or fire-affected corridors.', risk: 'Smoke and heat exposure or delayed work changes can cause serious illness or injury.', knowledge: 'Use AQHI for planning, recognize respiratory limits and follow work-modification procedures.', training: 'Briefings, mobile lessons, smoke scenarios and approved field practice.', evaluation: 'Check alert and work-modification decisions; missed cues can prolong exposure.' },
+      { title: 'Remote communication and evacuation', hazard: 'Limited access, changing routes and communication gaps.', exposure: 'Dispersed crews working along remote utility corridors.', risk: 'Lost communication or blocked routes can delay evacuation and accountability.', knowledge: 'Confirm primary and alternate routes, check-ins, staging and notification procedures.', training: 'Dispatch scenarios, route planning and supervised evacuation practice.', evaluation: 'Observe check-in and route decisions; missed steps can delay evacuation.' }
     ]
   }
 }

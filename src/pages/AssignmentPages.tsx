@@ -22,7 +22,23 @@ type PathwayProfile = {
   challenges: ContentCard[]
 }
 type SectorProfiles = Record<string, PathwayProfile>
-type NeedsDetails = Record<string, { title: string; sections: { title: string; text?: string; details?: ContentCard[] }[] }>
+type NeedsFlow = {
+  hazard: string
+  exposure: string
+  risk: string
+  knowledge: string
+  training: string
+  evaluation: string
+}
+type NeedsDetails = Record<string, { title: string; sections: (NeedsFlow & { title: string })[] }>
+const needsFlowLabels = [
+  { label: 'Hazard', key: 'hazard' },
+  { label: 'Exposure', key: 'exposure' },
+  { label: 'Risk', key: 'risk' },
+  { label: 'Required knowledge / skill', key: 'knowledge' },
+  { label: 'Training', key: 'training' },
+  { label: 'Evaluation / consequence', key: 'evaluation' }
+] as const
 
 function PageIntro({ label, title, lead }: { label: string; title: string; lead: string }) {
   return <><p className="eyebrow">{label}</p><h1>{title}</h1><p className="lead">{lead}</p></>
@@ -77,12 +93,12 @@ export function IntroductionPage({
 
 export function NeedsAnalysisPage({ industries, details }: { industries: Sector[]; details: NeedsDetails }) {
   return <section className="section page"><div className="container">
-    <PageIntro label="Across five sectors" title="Needs Analysis" lead="One consolidated review of the five industry pathways. The existing project text is organized below by sector."/>
+    <PageIntro label="Across five sectors" title="Needs Analysis" lead="Each pathway follows hazard, exposure, risk, required knowledge, training and evaluation. These are potential learning needs—not worker deficiencies or findings from a completed site audit."/>
     <div className="sector-analysis-list">{industries.map(industry => {
       const detail = details[industry.id]
       return <section className="sector-analysis" key={industry.id}>
         <div className="sector-page-header"><img src={sectorImage(industry, 0)} alt={`${industry.title} workplace`}/><div><p className="eyebrow">{industry.label}</p><h2>{industry.title}</h2><h3>{detail.title}</h3></div></div>
-        <div className="source-detail-grid">{detail.sections.map(section => <article key={section.title}><h4>{section.title}</h4>{section.text && <p>{section.text}</p>}{section.details && <dl className="needs-detail-list">{section.details.map(item => <div key={item.title}><dt>{item.title}</dt><dd>{item.text}</dd></div>)}</dl>}</article>)}</div>
+        <div className="source-detail-grid">{detail.sections.map(section => <article key={section.title}><h4>{section.title}</h4><dl className="needs-flow">{needsFlowLabels.map((step, index) => <div key={step.key}><dt><span>{String(index + 1).padStart(2, '0')}</span>{step.label}</dt><dd>{section[step.key]}</dd></div>)}</dl></article>)}</div>
       </section>
     })}</div>
     <p className="source-note"><strong>Citation review:</strong> The existing project does not map every needs-analysis statement to a source. The Forestry text on this page was supplied without citations, so none have been added to it. Links on <Link className="text" to="/resources">Resources</Link> are retained but are not verified as support for each individual claim. Match statements to the group’s original research before submission.</p>
