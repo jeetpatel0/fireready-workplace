@@ -3,7 +3,15 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, Check } from 'lucide-react'
 import { projectOverview } from '../data/content'
 
-type Sector = { id: string; title: string; label: string; description: string; image: string }
+type Sector = {
+  id: string
+  title: string
+  label: string
+  description: string
+  image: string
+  photos?: { src: string; alt: string; caption: string }[]
+  imageVariants?: string[]
+}
 type ContentCard = { title: string; text: string }
 type PathwayProfile = {
   duration: string
@@ -14,10 +22,21 @@ type PathwayProfile = {
   challenges: ContentCard[]
 }
 type SectorProfiles = Record<string, PathwayProfile>
-type NeedsDetails = Record<string, { title: string; sections: ContentCard[] }>
+type NeedsDetails = Record<string, { title: string; sections: { title: string; text?: string; details?: ContentCard[] }[] }>
 
 function PageIntro({ label, title, lead }: { label: string; title: string; lead: string }) {
   return <><p className="eyebrow">{label}</p><h1>{title}</h1><p className="lead">{lead}</p></>
+}
+function sectorImage(industry: Sector, photoIndex: number) {
+  if (industry.imageVariants?.length) return industry.imageVariants[photoIndex % industry.imageVariants.length]
+  if (industry.photos?.length) return industry.photos[photoIndex % industry.photos.length].src
+  return industry.image
+}
+export function SectorPhotoStrip({ industries, photoIndex = 0 }: { industries: Sector[]; photoIndex?: number }) {
+  if (!industries.length) return null
+  return <div className="sector-photo-strip" role="group" aria-label="Workplaces represented in FireReady">
+    {industries.map(industry => <figure key={industry.id}><img src={sectorImage(industry, photoIndex)} alt=""/><figcaption>{industry.title}</figcaption></figure>)}
+  </div>
 }
 export function HomeWelcome() {
   return <section className="home-welcome">
@@ -28,7 +47,8 @@ export function HomeWelcome() {
 
 export function IntroductionPage({
   cycle,
-  programPlanning
+  programPlanning,
+  industries
 }: {
   cycle: readonly (readonly [string, string, string])[]
   programPlanning: {
@@ -36,9 +56,11 @@ export function IntroductionPage({
     planning: string
     employerUse: string
   }
+  industries: Sector[]
 }) {
   return <section className="section page"><div className="container">
-    <PageIntro label="Assignment section 2" title="Introduction" lead="FireReady Workplace combines workplace fire-safety awareness with practical situations, short lessons, discussion and knowledge checks."/>
+    <PageIntro label="Program overview" title="Introduction" lead="FireReady Workplace combines workplace fire-safety awareness with practical situations, short lessons, discussion and knowledge checks."/>
+    <SectorPhotoStrip industries={industries} photoIndex={4}/>
     <div className="program-summary-grid">
       <article><h2>Program purpose</h2><p>{programPlanning.purpose}</p></article>
       <article><h2>Planning and project work</h2><p>{programPlanning.planning}</p><p className="source-note">The existing project describes these planning steps; it does not include a separate project-management definition or identify named project-management roles.</p></article>
@@ -55,23 +77,23 @@ export function IntroductionPage({
 
 export function NeedsAnalysisPage({ industries, details }: { industries: Sector[]; details: NeedsDetails }) {
   return <section className="section page"><div className="container">
-    <PageIntro label="Assignment section 3" title="Needs Analysis" lead="One consolidated review of the five industry pathways. The existing project text is organized below by sector."/>
+    <PageIntro label="Across five sectors" title="Needs Analysis" lead="One consolidated review of the five industry pathways. The existing project text is organized below by sector."/>
     <div className="sector-analysis-list">{industries.map(industry => {
       const detail = details[industry.id]
       return <section className="sector-analysis" key={industry.id}>
-        <p className="eyebrow">{industry.label}</p><h2>{industry.title}</h2><h3>{detail.title}</h3>
-        <div className="source-detail-grid">{detail.sections.map(section => <article key={section.title}><h4>{section.title}</h4><p>{section.text}</p></article>)}</div>
+        <div className="sector-page-header"><img src={sectorImage(industry, 0)} alt={`${industry.title} workplace`}/><div><p className="eyebrow">{industry.label}</p><h2>{industry.title}</h2><h3>{detail.title}</h3></div></div>
+        <div className="source-detail-grid">{detail.sections.map(section => <article key={section.title}><h4>{section.title}</h4>{section.text && <p>{section.text}</p>}{section.details && <dl className="needs-detail-list">{section.details.map(item => <div key={item.title}><dt>{item.title}</dt><dd>{item.text}</dd></div>)}</dl>}</article>)}</div>
       </section>
     })}</div>
-    <p className="source-note">The existing Needs Analysis text does not map each statement to an individual citation. Existing reference links are preserved on the <Link className="text" to="/resources">Resources</Link> page; review which sources support each sector statement before submission.</p>
+    <p className="source-note"><strong>Citation review:</strong> The existing project does not map every needs-analysis statement to a source. The Forestry text on this page was supplied without citations, so none have been added to it. Links on <Link className="text" to="/resources">Resources</Link> are retained but are not verified as support for each individual claim. Match statements to the group’s original research before submission.</p>
   </div></section>
 }
 
 export function AudiencesPage({ industries, profiles }: { industries: Sector[]; profiles: SectorProfiles }) {
   return <section className="section page"><div className="container">
-    <PageIntro label="Assignment section 4" title="Target Audience" lead="Audience descriptions from the five existing industry pathways are collected in one place."/>
+    <PageIntro label="Learners across five sectors" title="Target Audience" lead="Audience descriptions from the five existing industry pathways are collected in one place."/>
     <div className="sector-audience-list">{industries.map(industry => <section className="sector-audience" key={industry.id}>
-      <p className="eyebrow">{industry.label}</p><h2>{industry.title}</h2>
+      <div className="sector-page-header"><img src={sectorImage(industry, 1)} alt={`${industry.title} workplace`}/><div><p className="eyebrow">{industry.label}</p><h2>{industry.title}</h2></div></div>
       <div className="course-card-grid">{profiles[industry.id].audience.map(card => <article key={card.title}><h3>{card.title}</h3><p>{card.text}</p></article>)}</div>
     </section>)}</div>
     <p className="source-note">The existing content names roles and audience learning needs, but does not provide persona pain points, workforce-size figures or an audience-validation study. These details remain for the group to develop if required.</p>
@@ -88,12 +110,12 @@ export function MethodsPage({
   methods: readonly (readonly [string, string, string, string])[]
 }) {
   return <section className="section page"><div className="container">
-    <PageIntro label="Assignment section 5" title="Training Methods" lead="The existing project compares the delivery methods below and describes how they fit each sector."/>
+    <PageIntro label="Delivery approaches" title="Training Methods" lead="The existing project compares the delivery methods below and describes how they fit each sector."/>
     <div className="method-table method-table-scroll"><div className="method-row method-head"><b>Existing method</b><b>Description</b><b>Benefits</b><b>Limitations</b></div>
       {methods.map(row => <div className="method-row" key={row[0]}>{row.map((cell, index) => index === 0 ? <b key={cell}>{cell}</b> : <span key={cell}>{cell}</span>)}</div>)}
     </div>
     <div className="sector-fit-list">{industries.map(industry => <article className="sector-fit" key={industry.id}>
-      <p className="eyebrow">{industry.label}</p><h2>{industry.title}</h2><p>{profiles[industry.id].methodFit}</p>
+      <div className="sector-page-header"><img src={sectorImage(industry, 2)} alt={`${industry.title} workplace`}/><div><p className="eyebrow">{industry.label}</p><h2>{industry.title}</h2><p>{profiles[industry.id].methodFit}</p></div></div>
     </article>)}</div>
   </div></section>
 }
@@ -117,7 +139,8 @@ export function LearningDesignPage({
     }
   }
   return <section className="section page"><div className="container">
-    <PageIntro label="Assignment section 6" title="Objectives and Design" lead="This section gathers the objectives and design decisions already present in the five pathway profiles. Existing targets are retained as targets, not presented as achieved results."/>
+    <PageIntro label="Existing objectives" title="Objectives and Design" lead="This section gathers the objectives and design decisions already present in the five pathway profiles. Existing targets are retained as targets, not presented as achieved results."/>
+    <SectorPhotoStrip industries={industries} photoIndex={5}/>
     <div className="objective-list">{Array.from(objectiveGroups.values()).map((objective, index) => <article className="objective-card" key={`${objective.title}-${index}`}>
       <p className="eyebrow">{objective.sectors.join(' · ')}</p><h2>{objective.title}</h2><p>{objective.text}</p>
     </article>)}</div>
@@ -135,9 +158,9 @@ export function TrainingHub({ industries, profiles, ruralModules }: {
   ruralModules: readonly ContentCard[]
 }) {
   return <section className="section page"><div className="container">
-    <PageIntro label="Assignment section 7" title="Training Module" lead="One training hub with the existing courses, lessons, quizzes, videos and activities organized by industry."/>
+    <PageIntro label="Courses by industry" title="Training Module" lead="One training hub with the existing courses, lessons, quizzes, videos and activities organized by industry."/>
     <div className="industry-grid">{industries.map(industry => <Link className="industry-card" to={`/learn/${industry.id}`} key={industry.id}>
-      <img src={industry.image} alt=""/><div className="industry-card-copy"><small>{industry.label}</small><h2>{industry.title}</h2><p>{profiles[industry.id].duration}</p><strong>Open course <ArrowRight size={14}/></strong></div>
+      <img src={sectorImage(industry, 1)} alt=""/><div className="industry-card-copy"><small>{industry.label}</small><h2>{industry.title}</h2><p>{profiles[industry.id].duration}</p><strong>Open course <ArrowRight size={14}/></strong></div>
     </Link>)}</div>
     <section className="rural-program-overview">
       <p className="eyebrow">Existing rural wildfire program sequence</p><h2>Four blended-program modules.</h2>
@@ -152,7 +175,7 @@ export function EvaluationDetails({ industries, profiles }: { industries: Sector
   return <section className="assignment-section">
     <p className="eyebrow">Existing pathway evaluation content</p><h2>Evaluation methods and targets by sector.</h2>
     <div className="sector-evaluation-list">{industries.map(industry => <article className="sector-evaluation" key={industry.id}>
-      <p className="eyebrow">{industry.label}</p><h3>{industry.title}</h3>
+      <div className="sector-page-header"><img src={sectorImage(industry, 3)} alt={`${industry.title} workplace`}/><div><p className="eyebrow">{industry.label}</p><h3>{industry.title}</h3></div></div>
       <div className="course-card-grid">{profiles[industry.id].evaluation.map(item => <article key={item.title}><h4>{item.title}</h4><p>{item.text}</p></article>)}</div>
     </article>)}</div>
   </section>
@@ -172,7 +195,8 @@ export function ChallengesPage({ industries, profiles }: { industries: Sector[];
     }
   }
   return <section className="section page"><div className="container">
-    <PageIntro label="Assignment section 9" title="Challenges and Solutions" lead="Existing implementation challenges, resource requirements and budget information are consolidated here."/>
+    <PageIntro label="Implementation planning" title="Challenges and Solutions" lead="Existing implementation challenges, resource requirements and budget information are consolidated here."/>
+    <SectorPhotoStrip industries={industries} photoIndex={6}/>
     <div className="challenge-grid">{Array.from(groupedChallenges.values()).map((challenge, index) => <article key={`${challenge.title}-${index}`}>
       <p className="eyebrow">{challenge.sectors.join(' · ')}</p><h2>{challenge.title}</h2><p>{challenge.text}</p>
     </article>)}</div>
