@@ -95,7 +95,15 @@ const industries: Industry[] = [
     image: publicAsset('/images/utilities/infrastructure.jpg'),
     photos: [
       { src: publicAsset('/images/utilities/infrastructure.jpg'), alt: 'Utility infrastructure and transmission equipment', caption: 'Infrastructure and surrounding vegetation shape the work context.' },
-      { src: publicAsset('/images/utilities/power-lines.jpg'), alt: 'Transmission lines crossing an open landscape at sunset', caption: 'Remote corridors require clear access and communication plans.' }
+      { src: publicAsset('/images/utilities/power-lines.jpg'), alt: 'Transmission lines crossing an open landscape at sunset', caption: 'Remote corridors require clear access and communication plans.' },
+      { src: publicAsset('/images/utilities/linemen.jpg'), alt: 'Utility lineworkers servicing equipment from an elevated bucket truck', caption: 'Qualified crews use controlled procedures when working on energized infrastructure.' },
+      { src: publicAsset('/images/utilities/utility-worker.jpg'), alt: 'Utility worker inspecting an electrical line outdoors', caption: 'Field crews need clear communication and site-specific work controls.' }
+    ],
+    imageVariants: [
+      publicAsset('/images/utilities/infrastructure.jpg'),
+      publicAsset('/images/utilities/power-lines.jpg'),
+      publicAsset('/images/utilities/linemen.jpg'),
+      publicAsset('/images/utilities/utility-worker.jpg')
     ],
     hazards: ['Electrical equipment, transformers and substations', 'Vehicle, machinery and hot-work ignition sources', 'Vegetation near infrastructure', 'Wildfire weather and changing access', 'Smoke, AQHI and communication in remote corridors'],
     prevention: ['Follow qualified electrical and vegetation-management procedures', 'Monitor fire weather and work restrictions', 'Control hot work and vehicle sources', 'Use AQHI guidance and respiratory protection only within approved programs', 'Maintain remote communication and pre-planned access routes'],
